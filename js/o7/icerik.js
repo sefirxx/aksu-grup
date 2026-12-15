@@ -2,6 +2,7 @@
 import { durum, degisince, el, yukle } from './veri.js';
 import { whatsappNo } from './teklif.js';
 import './katalog.js';
+import './hizmet.js';
 
 // iletişim sayfası: girilen bilgiler bağlantı olur, girilmeyenler "Eklenecek" kalır
 const telefon = (y) => y.replace(/[^\d+]/g, '');

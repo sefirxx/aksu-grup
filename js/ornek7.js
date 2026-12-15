@@ -1,125 +1,68 @@
-// Örnek 7 — örnek 6'nın senaryosu ve düzeni, gerçek görüntüyle. Birim sayfasında kaydırdıkça
-// WebP kareleri tuvale çizilir (kareler tools/kare-hazirla7.mjs ile üretilir). Ana sayfada üç bölmede
-// kısa videolar döner. Menü, sayfa geçişleri ve duraklar örnek 6'daki gibidir.
+// Örnek 7 — ana sayfada üç bölmede kısa videolar döner. Birim sayfası açılınca sahnenin videosu kendi kendine
+// oynar, bitince son karede durur; aşağı kaydırınca doğrudan hizmetlere inilir. Videolar tools/video-hazirla7.mjs
+// ile üretilir. (Kaydırdıkça ilerleyen eski hâli: yedek/ornek7-kaydirmali/)
 import { gsap } from 'gsap';
-import { KARELER7 } from './kareler7.js';
 
 await Promise.race([document.fonts.load('600 100px Oswald'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
 
 const kok = document.documentElement;
-const tuval = document.querySelector('.dunya');
-const ctx = tuval.getContext('2d');
+// Windows'ta "animasyon efektleri" kapalıysa geçişler yumuşatılmaz; videolar yine oynar, "Duraklat" ile durdurulur
 const duragan = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sinirla = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const karistir = (a, b, t) => a + (b - a) * t;
 
 /* ---------- Birimler: zamanlar saniye cinsinden (görüntünün kendi süresi) ---------- */
-// duraklar: [ad, tıklayınca gidilecek an, durağın başladığı an]; saat: [an, günün dakikası]
+// duraklar: [ad, başladığı an]; saat: [an, günün dakikası]
 const BOLUMLER = {
   lojistik: {
-    duraklar: [['Yükleme', 2.4, 0], ['Yol', 11.5, 8.5], ['Tünel', 18.2, 15.5]],
+    sure: 19,
+    duraklar: [['Yükleme', 0], ['Yol', 8.5], ['Tünel', 15.5]],
     saat: [[0, 350], [3.5, 365], [9, 395], [16, 520], [19, 545]],
   },
   gumruk: {
-    duraklar: [['Yol', 1.8, 0], ['Tarama', 5.6, 3.9], ['Onay', 9.2, 7.4]],
+    sure: 9.45,
+    duraklar: [['Yol', 0], ['Tarama', 3.9], ['Onay', 7.4]],
     saat: [[0, 700], [9.5, 760]],
   },
   ticaret: {
-    duraklar: [['Liman', 3, 0], ['Gemiye yükleme', 9.4, 7.2], ['Açık deniz', 14.2, 11.9]],
+    sure: 15.9,
+    duraklar: [['Liman', 0], ['Gemiye yükleme', 7.2], ['Açık deniz', 11.9]],
     saat: [[0, 1110], [7.9, 1150], [11.9, 1185], [15.9, 1440 + 150]],
   },
 };
-for (const [ad, B] of Object.entries(BOLUMLER)) {
-  B.adet = KARELER7[ad]?.adet ?? 1;
-  B.sure = KARELER7[ad]?.sure ?? 1;
-  // görüntüsü henüz olmayan durakları gösterme (ör. yeni klip gelmeden)
-  B.duraklar = B.duraklar.filter((d) => d[2] < B.sure - 0.5);
-  B.uzunluk = Math.max(3, B.sure / 3.4); // kaç ekran boyu kaydırma
-}
-
-/* ---------- Kare yükleyici: önce seyrek, sonra sık; eksik karede en yakın yüklü kare çizilir ---------- */
-const yukleyiciler = new Map();
-function yukleyici(birim, tur) {
-  const anahtar = `${birim}/${tur}`;
-  if (yukleyiciler.has(anahtar)) return yukleyiciler.get(anahtar);
-  const adet = BOLUMLER[birim].adet;
-  const kareler = new Array(adet);
-  const sira = [];
-  const istenen = new Set();
-  for (const adim of [adet, 16, 8, 4, 2, 1]) {
-    for (let i = 0; i < adet; i += adim) if (!istenen.has(i)) { istenen.add(i); sira.push(i); }
-  }
-  if (!istenen.has(adet - 1)) sira.push(adet - 1);
-  let imlec = 0;
-  const y = {
-    kareler,
-    yuklu: 0,
-    enYakin(i) {
-      for (let d = 0; d < adet; d++) {
-        if (kareler[i - d]) return kareler[i - d];
-        if (kareler[i + d]) return kareler[i + d];
-      }
-      return null;
-    },
-  };
-  const sonraki = () => {
-    if (imlec >= sira.length) return;
-    const i = sira[imlec++];
-    const img = new Image();
-    img.decoding = 'async';
-    img.src = `kareler7/${birim}/${tur}/f_${String(i + 1).padStart(4, '0')}.webp`;
-    img.decode()
-      .then(() => { kareler[i] = img; y.yuklu++; if (acik === birim) kirli = true; })
-      .catch(() => {}) // eksik kare akışı durdurmaz
-      .finally(sonraki);
-  };
-  for (let k = 0; k < 6; k++) sonraki();
-  yukleyiciler.set(anahtar, y);
-  return y;
-}
-
-/* ---------- Tuval ---------- */
-let W = 0;
-let H = 0;
-let kirli = true;
-function boyutla() {
-  const oran = Math.min(devicePixelRatio || 1, 1.5);
-  W = tuval.clientWidth || innerWidth;
-  H = tuval.clientHeight || innerHeight;
-  tuval.width = Math.round(W * oran);
-  tuval.height = Math.round(H * oran);
-  ctx.setTransform(oran, 0, 0, oran, 0, 0);
-  ctx.imageSmoothingQuality = 'high';
-  kirli = true;
-}
-new ResizeObserver(boyutla).observe(tuval);
-boyutla();
-
-function kapla(img, alfa) {
-  const s = Math.max(W / img.naturalWidth, H / img.naturalHeight);
-  const w = img.naturalWidth * s;
-  const h = img.naturalHeight * s;
-  ctx.globalAlpha = alfa;
-  ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
-  ctx.globalAlpha = 1;
-}
-
 /* ---------- Birim sayfası ---------- */
 const birimEl = document.querySelector('.birim');
-const yol = document.querySelector('.yol');
 const vitrin = document.querySelector('.vitrin');
 const saatEl = document.querySelector('.saat');
 const anlar = [...document.querySelectorAll('.an')].map((el) => ({ el, ad: el.dataset.bolum, bas: +el.dataset.bas, son: +el.dataset.son }));
 const cizelge = document.querySelector('.cizelge');
+const sahne = document.querySelector('.sahne');
+const oynatDugmesi = document.querySelector('.oynat');
+const durdurDugmesi = document.querySelector('.durdur');
 let acik = null;
-let aktif = null; // açık birimin yükleyicisi
-let p = 0;
-let cizilenP = -1;
 let duraklar = [];
+let durduruldu = false; // ziyaretçi "Duraklat" dediyse kendiliğinden yeniden başlatma
 
-const yolBoyu = () => Math.max(1, yol.offsetHeight - vitrin.offsetHeight);
 const kaydir = (top) => scrollTo({ top, behavior: duragan ? 'instant' : 'smooth' });
-document.querySelector('.atla').addEventListener('click', () => kaydir(yol.offsetHeight - ust.offsetHeight + 12));
+document.querySelector('.atla:not(.oynat)').addEventListener('click', () => kaydir(vitrin.offsetHeight - ust.offsetHeight + 12));
+
+const sahneGorunur = () => Boolean(acik) && !document.hidden && scrollY < vitrin.offsetHeight * 0.9;
+function sahneyiAyarla() {
+  if (sahneGorunur() && !durduruldu && !sahne.ended) sahne.play().catch(() => {});
+  else if (!sahne.paused && !sahne.ended) sahne.pause();
+}
+function oynatDugmesiniYaz() {
+  oynatDugmesi.textContent = sahne.ended ? 'Yeniden Oynat' : durduruldu ? 'Oynat' : 'Duraklat';
+}
+oynatDugmesi.addEventListener('click', () => {
+  if (sahne.ended) sahne.currentTime = 0;
+  else durduruldu = !durduruldu;
+  if (sahne.currentTime === 0) durduruldu = false;
+  sahneyiAyarla();
+  oynatDugmesiniYaz();
+});
+sahne.addEventListener('ended', oynatDugmesiniYaz);
+sahne.addEventListener('play', oynatDugmesiniYaz);
 
 let sonSaat = '';
 function saatYaz(t) {
@@ -155,41 +98,25 @@ function yazilariGuncelle(t) {
   });
 }
 
-function bolumuCiz(dt) {
-  const B = BOLUMLER[acik];
-  const istenen = sinirla(scrollY / yolBoyu());
-  p = duragan ? istenen : p + (istenen - p) * (1 - Math.exp(-dt * 7));
-  if (Math.abs(istenen - p) < 0.00005) p = istenen;
-  const t = p * B.sure;
-  saatYaz(t);
-  yazilariGuncelle(t);
-
-  if (!kirli && Math.abs(p - cizilenP) < 0.00005) return;
-  // iki kare arasında kesirli geçiş: kaydırma yavaşken de akıcı görünür
-  const f = p * (B.adet - 1);
-  const i0 = Math.floor(f);
-  const a = aktif.enYakin(i0);
-  if (!a) return;
-  ctx.fillStyle = '#050a14';
-  ctx.fillRect(0, 0, W, H);
-  kapla(a, 1);
-  const b = aktif.kareler[i0 + 1];
-  if (b && aktif.kareler[i0] && f - i0 > 0.02) kapla(b, f - i0);
-  tuval.classList.add('hazir');
-  cizilenP = p;
-  kirli = false;
-}
-
 /* ---------- Ana sayfa: üç bölme ---------- */
 const kapilarEl = document.querySelector('.kapilar');
 const kapilar = [...document.querySelectorAll('.kapi')];
 const videolar = kapilar.map((k) => k.querySelector('video'));
 function videolariOynat(acikMi) {
   for (const v of videolar) {
-    if (acikMi && !duragan) v.play().catch(() => {});
+    if (acikMi && !durduruldu) v.play().catch(() => {});
     else v.pause();
   }
 }
+
+const anaVideolar = () => videolariOynat(!document.hidden && !kapilarEl.hidden);
+durdurDugmesi.addEventListener('click', () => {
+  durduruldu = !durduruldu;
+  durdurDugmesi.textContent = durduruldu ? 'Videoları oynat' : 'Videoları durdur';
+  anaVideolar();
+});
+// telefon pil tasarrufundayken video kendiliğinden başlamayabilir: ilk dokunuşta yeniden dene
+addEventListener('pointerdown', () => { anaVideolar(); if (acik) sahneyiAyarla(); }, { once: true });
 
 /* ---------- Sayfalar: adres çubuğundaki #ad hangisinin gösterileceğini söyler ---------- */
 const SAYFALAR = {
@@ -219,41 +146,54 @@ function goster(ad) {
   }
   scrollTo({ top: 0, behavior: 'instant' });
   kapilar.forEach((k) => { k.style.flexGrow = 1; });
-  videolariOynat(!kapilarEl.hidden);
+  durduruldu = false;
+  durdurDugmesi.hidden = kapilarEl.hidden;
+  durdurDugmesi.textContent = 'Videoları durdur';
+  anaVideolar();
 
   if (bolum) {
     const B = BOLUMLER[bolum];
     for (const el of birimEl.querySelectorAll('.bilgi')) el.hidden = el.dataset.bolum !== bolum;
     for (const el of birimEl.querySelectorAll('.diger a')) el.hidden = el.dataset.bolum === bolum;
     cizelge.replaceChildren();
-    duraklar = B.duraklar.map(([metin, hedef, bas]) => {
+    duraklar = B.duraklar.map(([metin, bas]) => {
       const el = document.createElement('button');
       el.type = 'button';
       el.textContent = metin;
-      el.addEventListener('click', () => kaydir(sinirla(hedef / B.sure) * yolBoyu()));
+      el.addEventListener('click', () => {
+        sahne.currentTime = bas;
+        durduruldu = false;
+        sahneyiAyarla();
+        oynatDugmesiniYaz();
+      });
       cizelge.append(el);
       return { el, bas };
     });
-    yol.style.height = `${(B.uzunluk + 1) * 100}svh`;
-    aktif = yukleyici(bolum, dikEkran() ? 'm' : 'd');
-    p = 0;
-    cizilenP = -1;
-    kirli = true;
-    tuval.classList.remove('hazir');
+    sahneYukle();
+  } else {
+    sahne.pause();
   }
-  boyutla();
   ustuBoya();
+}
+
+function sahneYukle(an = 0) {
+  const ad = `video7/sahne-${acik}-${dikEkran() ? 'm' : 'd'}`;
+  sahne.poster = `${ad}.webp`;
+  sahne.src = `${ad}.mp4`;
+  if (an) sahne.currentTime = an;
+  sahneyiAyarla();
+  oynatDugmesiniYaz();
 }
 
 // sahne geçildikten sonra menünün arkası dolar
 function ustuBoya() {
-  ust.classList.toggle('dolu', Boolean(acik) && scrollY > yol.offsetHeight - 170);
+  ust.classList.toggle('dolu', Boolean(acik) && scrollY > vitrin.offsetHeight - 170);
 }
-addEventListener('scroll', ustuBoya, { passive: true });
+addEventListener('scroll', () => { ustuBoya(); if (acik) sahneyiAyarla(); }, { passive: true });
 
-// ekran yatay/dik değişirse doğru kare setine geç
+// ekran yatay/dik değişirse doğru videoya geç, kaldığı yerden sürdür
 matchMedia('(max-aspect-ratio: 85/100)').addEventListener('change', () => {
-  if (acik) { aktif = yukleyici(acik, dikEkran() ? 'm' : 'd'); kirli = true; }
+  if (acik) sahneYukle(sahne.currentTime);
 });
 
 // perde kapanır, sayfa değişir, perde açılır
@@ -273,6 +213,7 @@ document.addEventListener('click', (e) => {
   if (a && a.getAttribute('href').slice(1) === adresteki()) {
     e.preventDefault();
     scrollTo({ top: 0, behavior: duragan ? 'instant' : 'smooth' });
+    if (acik && sahne.ended) { sahne.currentTime = 0; sahneyiAyarla(); }
   }
 });
 
@@ -292,15 +233,16 @@ kapilarEl.addEventListener('pointerleave', () => {
 });
 
 // sekme arka plandayken videolar dursun
-document.addEventListener('visibilitychange', () => videolariOynat(!document.hidden && !kapilarEl.hidden));
+document.addEventListener('visibilitychange', () => { anaVideolar(); if (acik) sahneyiAyarla(); });
 
 /* ---------- Döngü ---------- */
-let onceki = 0;
-function dongu(ms) {
-  const dt = Math.min(0.05, onceki ? (ms - onceki) / 1000 : 0);
-  onceki = ms;
-  // görüntü ekrandan çıktıysa çizme: hizmetler okunurken bilgisayar yorulmasın
-  if (acik && scrollY < yol.offsetHeight) bolumuCiz(dt);
+function dongu() {
+  // sahne ekrandan çıktıysa yazıları güncelleme
+  if (acik && scrollY < vitrin.offsetHeight) {
+    const t = Math.min(sahne.currentTime, BOLUMLER[acik].sure);
+    saatYaz(t);
+    yazilariGuncelle(sahne.ended ? BOLUMLER[acik].sure : t);
+  }
   requestAnimationFrame(dongu);
 }
 requestAnimationFrame(dongu);
@@ -308,11 +250,11 @@ requestAnimationFrame(dongu);
 goster(adresteki());
 document.body.classList.add('hazir');
 
-// ana sayfadayken birimlerin ilk karelerini önceden yükle: tıklayınca boş ekran görünmesin
+// ana sayfadayken birim sahnelerinin ilk karelerini önceden yükle: tıklayınca boş ekran görünmesin
 const onYukle = () => {
   for (const ad of Object.keys(BOLUMLER)) {
     const img = new Image();
-    img.src = `kareler7/${ad}/${dikEkran() ? 'ilk-m' : 'ilk'}.webp`;
+    img.src = `video7/sahne-${ad}-${dikEkran() ? 'm' : 'd'}.webp`;
   }
 };
 if ('requestIdleCallback' in window) requestIdleCallback(onYukle, { timeout: 2000 });

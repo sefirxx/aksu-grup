@@ -19,7 +19,6 @@
 </head>
 <body>
   <p class="yukleniyor">Sayfa hazırlanıyor</p>
-  <canvas class="dunya" aria-hidden="true"></canvas>
   <div class="gecis" aria-hidden="true"></div>
 
   <!-- menü her sayfada durur: istenen birime tek tıkla geçilir -->
@@ -63,10 +62,10 @@
       </section>
     </div>
 
-    <!-- birim sayfası: kaydırdıkça ilerleyen görüntü, sonunda hizmetler -->
+    <!-- birim sayfası: kendi kendine oynayan sahne, altında hizmetler -->
     <div class="birim" hidden>
-      <div class="yol">
-      <section class="vitrin" aria-label="Canlandırma">
+      <section class="vitrin" aria-label="Tanıtım videosu">
+        <video class="sahne" muted playsinline preload="auto" aria-hidden="true"></video>
         <div class="golge" aria-hidden="true"></div>
         <p class="not-temsili">Görüntüler temsilidir.</p>
 
@@ -74,7 +73,6 @@
         <article class="an" data-bolum="lojistik" data-bas="0" data-son="7.2">
           <h2>Bir yükün yolculuğu</h2>
           <p>Fabrika kapısından varış noktasına kadar adım adım tam kontrol.</p>
-          <p class="ipucu">Aşağı kaydırarak ilerleyin</p>
         </article>
         <article class="an" data-bolum="lojistik" data-bas="8.6" data-son="15.2">
           <h2>Sınırları aşan rotalar</h2>
@@ -83,12 +81,12 @@
         <article class="an" data-bolum="lojistik" data-bas="16" data-son="99">
           <h2>Küresel erişim</h2>
           <p>Dünyanın tüm havalimanları ve limanlarıyla entegre taşıma ağı.</p>
+          <p class="ipucu">Hizmetlerimiz için aşağı kaydırın</p>
         </article>
 
         <article class="an" data-bolum="gumruk" data-bas="0" data-son="3.4">
           <h2>Evrak araçtan önce gelir</h2>
           <p>Beyanname ve izin süreçleri yükünüz kapıya varmadan tamamlanır.</p>
-          <p class="ipucu">Aşağı kaydırarak ilerleyin</p>
         </article>
         <article class="an" data-bolum="gumruk" data-bas="4.2" data-son="7">
           <h2>Sıfır bekleme, tam uyum</h2>
@@ -97,12 +95,12 @@
         <article class="an" data-bolum="gumruk" data-bas="7.5" data-son="99">
           <h2>Onaylandı</h2>
           <p>Bariyer açılır, ticaretiniz kesintisiz devam eder.</p>
+          <p class="ipucu">Hizmetlerimiz için aşağı kaydırın</p>
         </article>
 
         <article class="an" data-bolum="ticaret" data-bas="0" data-son="6.8">
           <h2>Üründen küresel pazara</h2>
           <p>Seçili ürünlerimizi uluslararası kalite standartlarında ihraç ediyoruz.</p>
-          <p class="ipucu">Aşağı kaydırarak ilerleyin</p>
         </article>
         <article class="an" data-bolum="ticaret" data-bas="7.5" data-son="11.6">
           <h2>Dünyanın her limanına</h2>
@@ -111,15 +109,16 @@
         <article class="an" data-bolum="ticaret" data-bas="12.4" data-son="99">
           <h2>Teslim edildi</h2>
           <p>Lojistik, gümrükleme ve dış ticaret gücü tek çatı altında.</p>
+          <p class="ipucu">Ürünlerimiz için aşağı kaydırın</p>
         </article>
 
         <div class="oynatici">
           <div class="cizelge" role="group" aria-label="Sahnenin durakları"></div>
           <span class="saat" aria-hidden="true"></span>
+          <button type="button" class="atla oynat">Duraklat</button>
           <button type="button" class="atla">Hizmetlere Geç</button>
         </div>
       </section>
-      </div>
 
       <section class="bilgi" data-bolum="lojistik" aria-labelledby="h-lojistik">
         <div class="bilgi__bas">
@@ -133,24 +132,34 @@
         </div>
         <ul class="hizmetler hizmetler--uc">
           <li>
-            <h2>Uluslararası Havayolu Taşımacılığı</h2>
+            <h2><button type="button" class="hizmet-ac" data-hizmet="havayolu">Uluslararası Havayolu Taşımacılığı</button></h2>
             <p class="kapsam">Tüm havalimanları</p>
             <p>Acil ve yüksek değerli kargolarınız için dünyanın tüm ticari havalimanlarına ekspres, konsolide ve charter hava kargo çözümleri.</p>
-            <button type="button" class="dugme dugme--ikincil" data-teklif="havayolu">Havayolu Teklifi İste</button>
+            <div class="hizmet-alt">
+              <span class="hizmet-devam" aria-hidden="true">Detayları oku</span>
+              <button type="button" class="dugme dugme--ikincil" data-teklif="havayolu">Havayolu Teklifi İste</button>
+            </div>
           </li>
           <li>
-            <h2>Uluslararası Karayolu Taşımacılığı</h2>
+            <h2><button type="button" class="hizmet-ac" data-hizmet="karayolu">Uluslararası Karayolu Taşımacılığı</button></h2>
             <p class="kapsam">TR – Avrupa – Rusya – Gürcistan</p>
             <p>Türkiye çıkışlı ve varışlı olmak üzere tüm Avrupa ülkeleri, Rusya ve Gürcistan hatlarında komple (FTL) ve parsiyel (LTL) düzenli seferler.</p>
-            <button type="button" class="dugme dugme--ikincil" data-teklif="karayolu">Karayolu Teklifi İste</button>
+            <div class="hizmet-alt">
+              <span class="hizmet-devam" aria-hidden="true">Detayları oku</span>
+              <button type="button" class="dugme dugme--ikincil" data-teklif="karayolu">Karayolu Teklifi İste</button>
+            </div>
           </li>
           <li>
-            <h2>Uluslararası Denizyolu Taşımacılığı</h2>
+            <h2><button type="button" class="hizmet-ac" data-hizmet="denizyolu">Uluslararası Denizyolu Taşımacılığı</button></h2>
             <p class="kapsam">Tüm limanlar</p>
             <p>Dünyanın tüm ana ve ara limanları arasında FCL (komple konteyner), LCL (parsiyel konteyner) ve proje taşımacılığı hizmetleri.</p>
-            <button type="button" class="dugme dugme--ikincil" data-teklif="denizyolu">Denizyolu Teklifi İste</button>
+            <div class="hizmet-alt">
+              <span class="hizmet-devam" aria-hidden="true">Detayları oku</span>
+              <button type="button" class="dugme dugme--ikincil" data-teklif="denizyolu">Denizyolu Teklifi İste</button>
+            </div>
           </li>
         </ul>
+        <button type="button" class="dugme dugme--ikincil dugme--kucuk hizmet-duzenle" data-yonetim="hizmetler" hidden>Hizmet yazılarını düzenle</button>
       </section>
 
       <section class="bilgi" data-bolum="gumruk" aria-labelledby="h-gumruk">
@@ -167,22 +176,27 @@
         </div>
         <ul class="hizmetler hizmetler--dort">
           <li>
-            <h2>İthalat Gümrükleme İşlemleri</h2>
+            <h2><button type="button" class="hizmet-ac" data-hizmet="ithalat">İthalat Gümrükleme İşlemleri</button></h2>
             <p>Yurt dışından gelen ticari eşyalarınızın GTİP tespiti, vergi hesaplamaları, izin süreçleri ve gümrük beyannamesi tescili ile hızlı millileştirilmesi.</p>
+            <div class="hizmet-alt"><span class="hizmet-devam" aria-hidden="true">Detayları oku</span></div>
           </li>
           <li>
-            <h2>İhracat Gümrükleme İşlemleri</h2>
+            <h2><button type="button" class="hizmet-ac" data-hizmet="ihracat">İhracat Gümrükleme İşlemleri</button></h2>
             <p>Türkiye'den yurt dışına satılan ürünlerinizin beyanname açılışı, dolaşım belgeleri (ATR, EUR.1, Menşe Şahadetnamesi) düzenlenmesi ve çıkış onayları.</p>
+            <div class="hizmet-alt"><span class="hizmet-devam" aria-hidden="true">Detayları oku</span></div>
           </li>
           <li>
-            <h2>Transit, Antrepo ve Serbest Bölge İşlemleri</h2>
+            <h2><button type="button" class="hizmet-ac" data-hizmet="transit">Transit, Antrepo ve Serbest Bölge İşlemleri</button></h2>
             <p>Gümrüklü antrepo rejimi, aktarma, transit beyanname ve serbest bölge giriş-çıkış operasyonlarının eksiksiz yönetimi.</p>
+            <div class="hizmet-alt"><span class="hizmet-devam" aria-hidden="true">Detayları oku</span></div>
           </li>
           <li>
-            <h2>Dış Ticaret ve Mevzuat Danışmanlığı</h2>
+            <h2><button type="button" class="hizmet-ac" data-hizmet="danismanlik">Dış Ticaret ve Mevzuat Danışmanlığı</button></h2>
             <p>Tarife cetveli analizi, yatırım teşvik, dahilde/hariçte işleme izin belgeleri (DİİB/HİİB) ve ön izin süreçlerinde teknik danışmanlık.</p>
+            <div class="hizmet-alt"><span class="hizmet-devam" aria-hidden="true">Detayları oku</span></div>
           </li>
         </ul>
+        <button type="button" class="dugme dugme--ikincil dugme--kucuk hizmet-duzenle" data-yonetim="hizmetler" hidden>Hizmet yazılarını düzenle</button>
       </section>
 
       <section class="bilgi" data-bolum="ticaret" aria-labelledby="h-ticaret">
@@ -233,6 +247,7 @@
     </section>
   </main>
 
+  <button type="button" class="durdur">Videoları durdur</button>
   <p class="not-temsili">Görüntüler temsilidir.</p>
 
   <!-- ortak teklif penceresi: hangi düğmeden açıldıysa o konu seçili gelir -->
@@ -260,6 +275,7 @@
     </form>
   </dialog>
 
+  <dialog class="pencere hizmet-detay" aria-labelledby="h-hizmet"></dialog>
   <dialog class="pencere urun-detay" aria-labelledby="h-urun"></dialog>
   <dialog class="pencere yonetim" aria-labelledby="h-yonetim"></dialog>
 

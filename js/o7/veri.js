@@ -1,6 +1,6 @@
 // Ürünler ve iletişim bilgileri veri/ klasöründeki dosyalardan okunur. Kaydetmek yalnız bu bilgisayarda,
 // sunucu.mjs çalışırken mümkündür; yayındaki sitede ziyaretçi yönetim düğmelerini hiç görmez.
-export const durum = { urunler: [], ayarlar: {}, yonetim: false, hata: false };
+export const durum = { urunler: [], ayarlar: {}, hizmetler: {}, yonetim: false, hata: false };
 
 const olaylar = new EventTarget();
 export const degisince = (islev) => olaylar.addEventListener('degisti', islev);
@@ -12,10 +12,11 @@ const oku = async (adres) => {
 };
 
 export async function yukle() {
-  const [urunler, ayarlar, api] = await Promise.allSettled([oku('veri/urunler.json'), oku('veri/ayarlar.json'), oku('api/durum')]);
+  const [urunler, ayarlar, hizmetler, api] = await Promise.allSettled([oku('veri/urunler.json'), oku('veri/ayarlar.json'), oku('veri/hizmetler.json'), oku('api/durum')]);
   durum.hata = urunler.status !== 'fulfilled' || !Array.isArray(urunler.value);
   durum.urunler = durum.hata ? [] : urunler.value;
   durum.ayarlar = ayarlar.value ?? {};
+  durum.hizmetler = hizmetler.value ?? {};
   // ürünler okunamadıysa yönetimi açma: boş listeyi kaydedip eski ürünleri silmek mümkün olmasın
   durum.yonetim = !durum.hata && api.value?.yonetim === true;
   olaylar.dispatchEvent(new Event('degisti'));
@@ -41,6 +42,11 @@ export async function urunleriKaydet(liste) {
 export async function ayarlariKaydet(ayarlar) {
   await gonder('api/ayarlar', 'PUT', ayarlar);
   durum.ayarlar = ayarlar;
+  olaylar.dispatchEvent(new Event('degisti'));
+}
+export async function hizmetleriKaydet(hizmetler) {
+  await gonder('api/hizmetler', 'PUT', hizmetler);
+  durum.hizmetler = hizmetler;
   olaylar.dispatchEvent(new Event('degisti'));
 }
 
