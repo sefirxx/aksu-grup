@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ornek-zeytinyagi",
+    "ornek": true,
+    "ad": "Natürel Sızma Zeytinyağı",
+    "kategori": "Gıda",
+    "gorseller": ["urun-gorselleri/ornek-zeytinyagi-1.webp", "urun-gorselleri/ornek-zeytinyagi-2.webp"],
+    "ozet": "Soğuk sıkım, koyu cam şişede. Perakende ve toptan alıcılar için.",
+    "aciklama": "Soğuk sıkım yöntemiyle elde edilen natürel sızma zeytinyağı. Işığa karşı koyu renkli cam şişede sunulur.\n\nEtiket dili ve tasarımı alıcının ülkesine göre hazırlanabilir.",
+    "mensei": "Türkiye",
+    "gtip": "1509.20",
+    "moq": "1 palet (720 şişe)",
+    "paketleme": "Kolide 12 şişe, palette 60 koli",
+    "teslim": ["EXW", "FOB", "CIF", "DDP"],
+    "ozellikler": [["Hacim", "500 ml"], ["Asitlik", "En çok %0,8"], ["Hammadde", "%100 zeytin"], ["Ambalaj", "Koyu yeşil cam şişe"], ["Raf ömrü", "24 ay"]]
+  },
+  {
+    "id": "ornek-mermer",
+    "ornek": true,
+    "ad": "Cilalı Mermer Karo",
+    "kategori": "Yapı Malzemeleri",
+    "gorseller": ["urun-gorselleri/ornek-mermer-1.webp", "urun-gorselleri/ornek-mermer-2.webp"],
+    "ozet": "Zemin ve duvar için beyaz damarlı, cilalı doğal taş.",
+    "aciklama": "Beyaz zemin üzerine gri damarlı doğal mermer karo. Yüzeyi cilalı, kenarları pahlıdır.\n\nDoğal taş olduğu için damar ve ton farkı görülebilir. Projeye göre özel ölçü kesilebilir.",
+    "mensei": "Türkiye",
+    "gtip": "6802.91",
+    "moq": "1 konteyner (20 ft)",
+    "paketleme": "Köpük ayraçlı ahşap kasa",
+    "teslim": ["EXW", "FOB", "CIF"],
+    "ozellikler": [["Ölçü", "60 x 60 x 2 cm"], ["Yüzey", "Cilalı"], ["Ağırlık", "Yaklaşık 54 kg/m²"], ["Hammadde", "Doğal mermer"], ["Kullanım", "İç mekân zemin ve duvar"]]
+  },
+  {
+    "id": "ornek-havlu",
+    "ornek": true,
+    "ad": "Pamuklu Otel Havlusu",
+    "kategori": "Ev Tekstili",
+    "gorseller": ["urun-gorselleri/ornek-havlu-1.webp", "urun-gorselleri/ornek-havlu-2.webp"],
+    "ozet": "%100 pamuk, sık yıkamaya uygun otel tipi banyo havlusu.",
+    "aciklama": "Otel ve spa kullanımı için dokunmuş, emiciliği yüksek pamuklu banyo havlusu.\n\nRenk, ölçü ve gramaj siparişe göre değişebilir; havluya logo nakışı yapılabilir.",
+    "mensei": "Türkiye",
+    "gtip": "6302.60",
+    "moq": "1.000 adet",
+    "paketleme": "Kolide 24 adet, palette 20 koli",
+    "teslim": ["EXW", "FOB", "DDP"],
+    "ozellikler": [["Ölçü", "70 x 140 cm"], ["Gramaj", "500 g/m²"], ["Ağırlık", "Yaklaşık 490 g"], ["Hammadde", "%100 pamuk"], ["Renk", "Beyaz"]]
+  }
+]

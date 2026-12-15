@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AKSU GRUP: Lojistik, Gümrükleme, Dış Ticaret</title>
+  <meta name="description" content="AKSU GRUP: uluslararası lojistik, Türkiye geneli gümrükleme ve ihracat ürün kataloğu tek çatı altında.">
+  <link rel="icon" type="image/png" href="gorsel7/simge.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Oswald:wght@300;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/ornek6.css">
+  <link rel="stylesheet" href="css/ornek7.css">
+  <link rel="preload" as="image" href="video7/lojistik.webp">
+  <script type="importmap">
+    { "imports": { "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.13.0/+esm" } }
+  </script>
+</head>
+<body>
+  <p class="yukleniyor">Sayfa hazırlanıyor</p>
+  <canvas class="dunya" aria-hidden="true"></canvas>
+  <div class="gecis" aria-hidden="true"></div>
+
+  <!-- menü her sayfada durur: istenen birime tek tıkla geçilir -->
+  <header class="ust">
+    <a class="marka" href="#"><img src="gorsel7/logo.webp" width="728" height="120" alt="AKSU GRUP, ana sayfa"></a>
+    <nav aria-label="Ana menü">
+      <a class="menu-ana" href="#" data-sayfa="">Ana Sayfa</a>
+      <a href="#lojistik" data-sayfa="lojistik">Lojistik</a>
+      <a href="#gumrukleme" data-sayfa="gumrukleme">Gümrükleme</a>
+      <a href="#dis-ticaret" data-sayfa="dis-ticaret">Dış Ticaret</a>
+      <a href="#iletisim" data-sayfa="iletisim">İletişim</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ana sayfa: üç birim yan yana, her birinde gerçek görüntü döner -->
+    <div class="kapilar">
+      <section class="kapi" data-bolum="lojistik" aria-labelledby="b1">
+        <video class="kapi__video" src="video7/lojistik.mp4" poster="video7/lojistik.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <a class="ac" href="#lojistik" aria-labelledby="b1"></a>
+        <div class="metin">
+          <h2 id="b1">Lojistik</h2>
+          <p>Türkiye'den dünyaya; havada, karada ve denizde kesintisiz operasyon.</p>
+        </div>
+      </section>
+      <section class="kapi" data-bolum="gumruk" aria-labelledby="b2">
+        <video class="kapi__video" src="video7/gumruk.mp4" poster="video7/gumruk.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <a class="ac" href="#gumrukleme" aria-labelledby="b2"></a>
+        <div class="metin">
+          <h2 id="b2">Gümrükleme</h2>
+          <p>Türkiye'nin tüm gümrük kapılarında hızlı, mevzuata tam uyumlu işlem.</p>
+        </div>
+      </section>
+      <section class="kapi" data-bolum="ticaret" aria-labelledby="b3">
+        <video class="kapi__video" src="video7/ticaret.mp4" poster="video7/ticaret.webp" muted loop playsinline preload="auto" aria-hidden="true"></video>
+        <a class="ac" href="#dis-ticaret" aria-labelledby="b3"></a>
+        <div class="metin">
+          <h2 id="b3">Dış Ticaret</h2>
+          <p>Doğrudan üreticiden dünya pazarlarına; seçili ihracat ürünleri ve küresel tedarik.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- birim sayfası: kaydırdıkça ilerleyen görüntü, sonunda hizmetler -->
+    <div class="birim" hidden>
+      <div class="yol">
+      <section class="vitrin" aria-label="Canlandırma">
+        <div class="golge" aria-hidden="true"></div>
+        <p class="not-temsili">Görüntüler temsilidir.</p>
+
+        <!-- data-bas / data-son: yazının birimin görüntüsünde görüneceği aralık (saniye) -->
+        <article class="an" data-bolum="lojistik" data-bas="0" data-son="7.2">
+          <h2>Bir yükün yolculuğu</h2>
+          <p>Fabrika kapısından varış noktasına kadar adım adım tam kontrol.</p>
+          <p class="ipucu">Aşağı kaydırarak ilerleyin</p>
+        </article>
+        <article class="an" data-bolum="lojistik" data-bas="8.6" data-son="15.2">
+          <h2>Sınırları aşan rotalar</h2>
+          <p>Avrupa, Rusya ve Gürcistan hatlarında anlık takip ve güvenli sevkiyat.</p>
+        </article>
+        <article class="an" data-bolum="lojistik" data-bas="16" data-son="99">
+          <h2>Küresel erişim</h2>
+          <p>Dünyanın tüm havalimanları ve limanlarıyla entegre taşıma ağı.</p>
+        </article>
+
+        <article class="an" data-bolum="gumruk" data-bas="0" data-son="3.4">
+          <h2>Evrak araçtan önce gelir</h2>
+          <p>Beyanname ve izin süreçleri yükünüz kapıya varmadan tamamlanır.</p>
+          <p class="ipucu">Aşağı kaydırarak ilerleyin</p>
+        </article>
+        <article class="an" data-bolum="gumruk" data-bas="4.2" data-son="7">
+          <h2>Sıfır bekleme, tam uyum</h2>
+          <p>Mevzuata hakim uzman kadro ile gümrük süreçlerinde hız.</p>
+        </article>
+        <article class="an" data-bolum="gumruk" data-bas="7.5" data-son="99">
+          <h2>Onaylandı</h2>
+          <p>Bariyer açılır, ticaretiniz kesintisiz devam eder.</p>
+        </article>
+
+        <article class="an" data-bolum="ticaret" data-bas="0" data-son="6.8">
+          <h2>Üründen küresel pazara</h2>
+          <p>Seçili ürünlerimizi uluslararası kalite standartlarında ihraç ediyoruz.</p>
+          <p class="ipucu">Aşağı kaydırarak ilerleyin</p>
+        </article>
+        <article class="an" data-bolum="ticaret" data-bas="7.5" data-son="11.6">
+          <h2>Dünyanın her limanına</h2>
+          <p>Tedarikten gümrüklemeye ve teslimata tek muhatap.</p>
+        </article>
+        <article class="an" data-bolum="ticaret" data-bas="12.4" data-son="99">
+          <h2>Teslim edildi</h2>
+          <p>Lojistik, gümrükleme ve dış ticaret gücü tek çatı altında.</p>
+        </article>
+
+        <div class="oynatici">
+          <div class="cizelge" role="group" aria-label="Sahnenin durakları"></div>
+          <span class="saat" aria-hidden="true"></span>
+          <button type="button" class="atla">Hizmetlere Geç</button>
+        </div>
+      </section>
+      </div>
+
+      <section class="bilgi" data-bolum="lojistik" aria-labelledby="h-lojistik">
+        <div class="bilgi__bas">
+          <h1 id="h-lojistik">Uluslararası Lojistik Çözümleri</h1>
+          <div>
+            <p>Yükünüzün cinsine, hacmine ve teslim süresine göre en optimize rotayı planlıyor; kapıdan kapıya güvenli teslimat sağlıyoruz.</p>
+            <div class="dugmeler">
+              <button type="button" class="dugme" data-teklif="navlun">Navlun Teklifi Al</button>
+            </div>
+          </div>
+        </div>
+        <ul class="hizmetler hizmetler--uc">
+          <li>
+            <h2>Uluslararası Havayolu Taşımacılığı</h2>
+            <p class="kapsam">Tüm havalimanları</p>
+            <p>Acil ve yüksek değerli kargolarınız için dünyanın tüm ticari havalimanlarına ekspres, konsolide ve charter hava kargo çözümleri.</p>
+            <button type="button" class="dugme dugme--ikincil" data-teklif="havayolu">Havayolu Teklifi İste</button>
+          </li>
+          <li>
+            <h2>Uluslararası Karayolu Taşımacılığı</h2>
+            <p class="kapsam">TR – Avrupa – Rusya – Gürcistan</p>
+            <p>Türkiye çıkışlı ve varışlı olmak üzere tüm Avrupa ülkeleri, Rusya ve Gürcistan hatlarında komple (FTL) ve parsiyel (LTL) düzenli seferler.</p>
+            <button type="button" class="dugme dugme--ikincil" data-teklif="karayolu">Karayolu Teklifi İste</button>
+          </li>
+          <li>
+            <h2>Uluslararası Denizyolu Taşımacılığı</h2>
+            <p class="kapsam">Tüm limanlar</p>
+            <p>Dünyanın tüm ana ve ara limanları arasında FCL (komple konteyner), LCL (parsiyel konteyner) ve proje taşımacılığı hizmetleri.</p>
+            <button type="button" class="dugme dugme--ikincil" data-teklif="denizyolu">Denizyolu Teklifi İste</button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bilgi" data-bolum="gumruk" aria-labelledby="h-gumruk">
+        <div class="bilgi__bas">
+          <h1 id="h-gumruk">Türkiye Geneli Gümrük Müşavirliği ve Gümrükleme</h1>
+          <div>
+            <p>Türkiye'nin tüm kara, deniz ve hava gümrük idarelerinde; ithalat, ihracat ve transit işlemlerinizi mevzuat riski olmadan, en hızlı şekilde sonuçlandırıyoruz.</p>
+            <div class="dugmeler">
+              <button type="button" class="dugme" data-teklif="gumrukleme">Gümrükleme Teklifi Al</button>
+              <button type="button" class="dugme dugme--ikincil" data-teklif="mevzuat">Mevzuat &amp; GTİP Danışmanlığı</button>
+              <button type="button" class="dugme dugme--ikincil" data-teklif="operasyon">Operasyon Talebi Oluştur</button>
+            </div>
+          </div>
+        </div>
+        <ul class="hizmetler hizmetler--dort">
+          <li>
+            <h2>İthalat Gümrükleme İşlemleri</h2>
+            <p>Yurt dışından gelen ticari eşyalarınızın GTİP tespiti, vergi hesaplamaları, izin süreçleri ve gümrük beyannamesi tescili ile hızlı millileştirilmesi.</p>
+          </li>
+          <li>
+            <h2>İhracat Gümrükleme İşlemleri</h2>
+            <p>Türkiye'den yurt dışına satılan ürünlerinizin beyanname açılışı, dolaşım belgeleri (ATR, EUR.1, Menşe Şahadetnamesi) düzenlenmesi ve çıkış onayları.</p>
+          </li>
+          <li>
+            <h2>Transit, Antrepo ve Serbest Bölge İşlemleri</h2>
+            <p>Gümrüklü antrepo rejimi, aktarma, transit beyanname ve serbest bölge giriş-çıkış operasyonlarının eksiksiz yönetimi.</p>
+          </li>
+          <li>
+            <h2>Dış Ticaret ve Mevzuat Danışmanlığı</h2>
+            <p>Tarife cetveli analizi, yatırım teşvik, dahilde/hariçte işleme izin belgeleri (DİİB/HİİB) ve ön izin süreçlerinde teknik danışmanlık.</p>
+          </li>
+        </ul>
+      </section>
+
+      <section class="bilgi" data-bolum="ticaret" aria-labelledby="h-ticaret">
+        <div class="bilgi__bas">
+          <h1 id="h-ticaret">Dış Ticaret ve İhracat Ürün Kataloğu</h1>
+          <div>
+            <p>Küresel pazarlara sunduğumuz ürünleri inceleyin; teknik özelliklerini ve paketleme detaylarını görüntüleyerek doğrudan sipariş veya teklif talebi oluşturun.</p>
+          </div>
+        </div>
+        <div class="katalog__ust">
+          <div class="filtre" role="group" aria-label="Ürün kategorileri"></div>
+          <button type="button" class="dugme dugme--ikincil" data-yonetim="urunler" hidden>Ürün Yönetimi</button>
+        </div>
+        <ul class="urunler"></ul>
+        <p class="katalog__durum" role="status"></p>
+        <div class="bant">
+          <div>
+            <h2>Anahtar teslim ihracat</h2>
+            <p>Kataloğumuzdaki ürünler, yurt dışındaki alıcıya gümrükleme ve uluslararası nakliye dahil, anahtar teslim (DDP/CIF) ulaştırılır.</p>
+          </div>
+          <button type="button" class="dugme" data-teklif="toplu">Toplu Sipariş / Tedarik Talebi</button>
+        </div>
+      </section>
+
+      <nav class="diger" aria-label="Diğer birimler">
+        <p>Diğer Birimlerimiz:</p>
+        <a href="#lojistik" data-bolum="lojistik">Lojistik</a>
+        <a href="#gumrukleme" data-bolum="gumruk">Gümrükleme</a>
+        <a href="#dis-ticaret" data-bolum="ticaret">Dış Ticaret</a>
+      </nav>
+    </div>
+
+    <section class="iletisim" aria-labelledby="h-iletisim" hidden>
+      <h1 id="h-iletisim">İletişim</h1>
+      <p>Ne taşıtmak, gümrükletmek ya da satın almak istediğinizi yazın; size teklifle dönelim.</p>
+      <div class="dugmeler">
+        <button type="button" class="dugme" data-teklif="navlun">Navlun Teklifi Al</button>
+        <button type="button" class="dugme dugme--ikincil" data-teklif="gumrukleme">Gümrükleme Teklifi Al</button>
+        <button type="button" class="dugme dugme--ikincil" data-teklif="toplu">Toplu Sipariş / Tedarik Talebi</button>
+      </div>
+      <dl>
+        <div><dt>Telefon</dt><dd data-bilgi="telefon">Eklenecek</dd></div>
+        <div><dt>WhatsApp</dt><dd data-bilgi="whatsapp">Eklenecek</dd></div>
+        <div><dt>E-posta</dt><dd data-bilgi="eposta">Eklenecek</dd></div>
+        <div><dt>Adres</dt><dd data-bilgi="adres">Eklenecek</dd></div>
+      </dl>
+      <button type="button" class="dugme dugme--ikincil" data-yonetim="bilgiler" hidden>İletişim bilgilerini düzenle</button>
+    </section>
+  </main>
+
+  <p class="not-temsili">Görüntüler temsilidir.</p>
+
+  <!-- ortak teklif penceresi: hangi düğmeden açıldıysa o konu seçili gelir -->
+  <dialog class="pencere teklif" aria-labelledby="h-teklif">
+    <form novalidate>
+      <header class="pencere__ust">
+        <h2 id="h-teklif">Hızlı Teklif &amp; Talep</h2>
+        <button type="button" class="kapat" aria-label="Kapat"></button>
+      </header>
+      <div class="alanlar">
+        <label class="alan alan--tam">Konu<select name="konu"></select></label>
+        <div class="alanlar alan--tam" data-ek></div>
+        <label class="alan">Ad soyad<input name="ad" autocomplete="name" required></label>
+        <label class="alan">Firma<input name="firma" autocomplete="organization"></label>
+        <label class="alan">Telefon<input name="telefon" type="tel" autocomplete="tel"></label>
+        <label class="alan">E-posta<input name="eposta" type="email" autocomplete="email"></label>
+        <label class="alan alan--tam">Mesajınız<textarea name="mesaj" rows="3"></textarea></label>
+      </div>
+      <p class="bildirim" role="status"></p>
+      <div class="dugmeler">
+        <button type="submit" class="dugme">Talebi Gönder</button>
+        <button type="button" class="dugme dugme--whatsapp" data-whatsapp>WhatsApp ile Hızlı İletişim</button>
+        <button type="button" class="dugme dugme--ikincil" data-kopyala hidden>Metni kopyala</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="pencere urun-detay" aria-labelledby="h-urun"></dialog>
+  <dialog class="pencere yonetim" aria-labelledby="h-yonetim"></dialog>
+
+  <script type="module" src="js/ornek7.js"></script>
+  <script type="module" src="js/o7/icerik.js"></script>
+</body>
+</html>
