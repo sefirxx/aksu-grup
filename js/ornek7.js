@@ -2,6 +2,7 @@
 // oynar, bitince son karede durur; aşağı kaydırınca doğrudan hizmetlere inilir. Videolar tools/video-hazirla7.mjs
 // ile üretilir. (Kaydırdıkça ilerleyen eski hâli: yedek/ornek7-kaydirmali/)
 import { gsap } from 'gsap';
+import { tabelalariCiz } from './o7/tabelalar.js';
 
 await Promise.race([document.fonts.load('600 100px Oswald'), new Promise((r) => setTimeout(r, 2500))]).catch(() => {});
 
@@ -242,6 +243,7 @@ function dongu() {
     const t = Math.min(sahne.currentTime, BOLUMLER[acik].sure);
     saatYaz(t);
     yazilariGuncelle(sahne.ended ? BOLUMLER[acik].sure : t);
+    tabelalariCiz(acik === 'gumruk' ? t : null, sahne);
   }
   requestAnimationFrame(dongu);
 }

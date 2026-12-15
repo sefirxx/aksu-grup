@@ -20,6 +20,11 @@ html:has(dialog[open]) { overflow: hidden; }
 /* ---------- birim sayfası: sahne videosu kendi kendine oynar ---------- */
 .vitrin { position: relative; background: var(--lacivert); }
 .sahne { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* gümrük sahnesi: yol kenarından geçen tabelalar; yerlerini ve boylarını js/o7/tabelalar.js verir */
+.tabelalar { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.tabela { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: 0.3em; padding: 0.16em 0.42em 0.2em; border: 0.05em solid #fff; border-radius: 0.14em; background: #0a4f93; box-shadow: 0 0 0 0.06em #0a4f93, 0 0.12em 0.5em rgb(2 6 14 / 0.4); color: #fff; font: 600 1em/1.1 Oswald, sans-serif; white-space: nowrap; will-change: transform, opacity; }
+.tabela svg { width: 0.72em; height: 0.72em; fill: none; stroke: var(--turuncu); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.tabela path { stroke-dasharray: 1; }
 .oynat { min-width: 7.6rem; }
 .durdur { position: fixed; right: 10.6rem; bottom: 0.45rem; z-index: 5; padding: 0.1rem 0.55rem; border: 0; border-radius: 99px; background: rgb(5 10 20 / 0.6); color: rgb(255 255 255 / 0.85); font-size: 0.72rem; line-height: 1.55; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 .durdur:hover { color: #fff; background: var(--lacivert); }
@@ -99,7 +104,13 @@ html:has(dialog[open]) { overflow: hidden; }
 .urun__bilgi span:first-child { color: var(--turuncu); }
 .urun__ozet { margin: 0.7rem 0 1.2rem; color: var(--yazi-2); overflow-wrap: anywhere; }
 .urun .dugme { margin-top: auto; }
-.katalog__durum { margin-top: 0.5rem; color: var(--yazi-2); }
+.katalog__durum { margin-bottom: 1rem; color: var(--yazi-2); }
+.arama { display: flex; flex-direction: column; gap: 0.35rem; max-width: 26rem; margin-bottom: 1rem; font-size: 0.92rem; font-weight: 600; }
+.arama input { min-height: 2.85rem; border: 1px solid #5d7399; border-radius: 6px; background: var(--lacivert); color: #fff; padding: 0.6rem 0.8rem; font: 400 1rem/1.45 Manrope, sans-serif; caret-color: var(--turuncu); }
+.arama input::placeholder { color: var(--yazi-2); opacity: 1; }
+.arama input:focus-visible { outline: 2px solid var(--turuncu); outline-offset: 1px; }
+.arama[hidden], .daha[hidden] { display: none; }
+.daha { display: block; margin: 1.6rem auto 0; }
 .katalog__durum:empty { display: none; }
 .bant { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.4rem 3rem; margin-top: clamp(2rem, 4vw, 3rem); padding: clamp(1.5rem, 3vw, 2.4rem); background: var(--turuncu); color: #1c0c00; }
 .bant > div { flex: 1 1 24rem; }

@@ -67,6 +67,8 @@
       <section class="vitrin" aria-label="Tanıtım videosu">
         <video class="sahne" muted playsinline preload="auto" aria-hidden="true"></video>
         <div class="golge" aria-hidden="true"></div>
+        <!-- gümrük sahnesinde yolun iki yanından geçen tabelalar (js/o7/tabelalar.js) -->
+        <div class="tabelalar" aria-hidden="true" hidden></div>
         <p class="not-temsili">Görüntüler temsilidir.</p>
 
         <!-- data-bas / data-son: yazının birimin görüntüsünde görüneceği aralık (saniye) -->
@@ -107,8 +109,8 @@
           <p>Tedarikten gümrüklemeye ve teslimata tek muhatap.</p>
         </article>
         <article class="an" data-bolum="ticaret" data-bas="12.4" data-son="99">
-          <h2>Teslim edildi</h2>
-          <p>Lojistik, gümrükleme ve dış ticaret gücü tek çatı altında.</p>
+          <h2>Mutlu müşteriye ulaştı</h2>
+          <p>Ürün alıcısına teslim edildi. Lojistik, gümrükleme ve dış ticaret gücü tek çatı altında.</p>
           <p class="ipucu">Ürünlerimiz için aşağı kaydırın</p>
         </article>
 
@@ -210,8 +212,10 @@
           <div class="filtre" role="group" aria-label="Ürün kategorileri"></div>
           <button type="button" class="dugme dugme--ikincil" data-yonetim="urunler" hidden>Ürün Yönetimi</button>
         </div>
-        <ul class="urunler"></ul>
+        <label class="arama" hidden>Ürün ara<input type="search" autocomplete="off" placeholder="Ürün adı, kategori ya da GTİP"></label>
         <p class="katalog__durum" role="status"></p>
+        <ul class="urunler"></ul>
+        <button type="button" class="dugme dugme--ikincil daha" hidden>Daha Fazla Ürün Göster</button>
         <div class="bant">
           <div>
             <h2>Anahtar teslim ihracat</h2>

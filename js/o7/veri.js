@@ -100,3 +100,6 @@ export function disaTiklayincaKapat(pencere, kapat = () => pencere.close()) {
   pencere.addEventListener('pointerdown', (e) => { basili = disarida(e); });
   pencere.addEventListener('click', (e) => { if (basili && disarida(e)) kapat(); basili = false; });
 }
+
+// arama için: "İ/I/ı" ve şapkalı harfler farklı yazılsa da bulunsun
+export const sade = (m) => String(m ?? '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('ı', 'i');
