@@ -11,10 +11,10 @@ RedirectMatch 404 /\.(?!well-known/)
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteCond %{HTTPS} !=on
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  RewriteRule ^ https://www.aksugrup.net%{REQUEST_URI} [L,R=302]
+  RewriteRule ^ https://www.aksugrup.net%{REQUEST_URI} [L,R=301]
   RewriteCond %{REQUEST_URI} !^/\.well-known/
   RewriteCond %{HTTP_HOST} ^aksugrup\.net$ [NC]
-  RewriteRule ^ https://www.aksugrup.net%{REQUEST_URI} [L,R=302]
+  RewriteRule ^ https://www.aksugrup.net%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 <IfModule mod_mime.c>
