@@ -1,0 +1,27 @@
+# aksugrup.net sunucu ayarları. yayinla.mjs bunu .htaccess adıyla siteye koyar.
+Options -Indexes
+DirectoryIndex index.html
+
+# sürüm klasörü ve gizli dosyalar dışarıdan okunmasın (.well-known sertifika için açık kalır)
+RedirectMatch 404 /\.(?!well-known/)
+
+<IfModule mod_mime.c>
+  AddType video/mp4 .mp4
+  AddType image/webp .webp
+  AddType text/javascript .js
+  AddType application/json .json
+</IfModule>
+
+<IfModule mod_headers.c>
+  # sayfa ve veriler her açılışta yenisi var mı diye sorulur; görüntüler 10 dakika saklanır
+  <FilesMatch "\.(html|json)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(mp4|webp|jpg|jpeg|png|svg|css|js)$">
+    Header set Cache-Control "max-age=600"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/json image/svg+xml
+</IfModule>
